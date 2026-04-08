@@ -14,9 +14,14 @@ public class MemberController {
     }
 
     // 🔴 POST: 손님이 "새로운 회원을 등록해 주세요" 라고 요청할 때
-    @PostMapping("/members")
+    /*@PostMapping("/members")
     public Member createMember(@RequestParam String name,@RequestParam String major) {
         return memberService.join(name,major);
+    }*/
+
+    @PostMapping
+    public Member createMember(@RequestBody MemberRequest request){
+        return  memberService.join(request.getName(), request.getMajor());
     }
 
     // 🟢 GET: 손님이 "지금까지 가입한 회원 목록 다 보여주세요" 라고 요청할 때
